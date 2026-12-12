@@ -19,3 +19,4 @@
    - Added non-destructive `RAW_*` → `FIN_*` overrides on `~Lm`, `~CE`, `~Ei`, `~La`, `Eu`, and `~Lb` to sequence `XNOR` (`T4: ~Ei,~Lm`; `T5: ~CE,~Lb`; `T6: Eu,~La`) and `BCLR` (`T4: ~Ei,~Lb`; `T6: Eu,~La`).
    - Rerouted `Su` wire (`y=1080` → `y=1100`) to clear `Op_XNOR`/`Op_BCLR` south pins.
 4. **Verification:** Created 24 RAM programs in [xnor_bclr_programs](file:///home/gladwin/Documents/pagaaral/logism%202/ALU_Implementation/tests/xnor_bclr_programs); all **24 / 24** passed in Logisim with `0` errors.
+5. **Direct Physical Wiring Update (No Tunnels on `XNOR & BCLR CONTROL EXTENSION`):** Replaced all 37 `SIG_*`, `RAW_*`, and `FIN_*` tunnels (`T4`–`T6`, `XNOR`/`BCLR` Decoder → ALU & Extension, and `~Lm`/`~CE`/`~Ei`/`~La`/`Eu`/`~Lb` overrides) with 112 collision-free physical wire segments. Backup saved at `ALU_Implementation/backups/FINAL-ACTIVITY-CAO_8BIT_XNOR_BCLR_pre_wired_ext.circ`.

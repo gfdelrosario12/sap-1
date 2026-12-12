@@ -4,17 +4,17 @@
 
 ---
 
-## 1. Complete Opcode Table (8-Bit Instruction: `[7:4]` Opcode, `[3:0]` Operand)
+## 1. Complete Opcode Table (8-Bit Instruction: `[7:4]` Opcode, `[3:0]` Operand — Dual-Opcode Enabled)
 
-| Mnemonic | Opcode (Bin) | Hex Prefix | Operand `[3:0]` | Operation | Status |
+| Mnemonic | Repo Opcode (Bin / Hex) | Standard SAP-1 Alias (Bin / Hex) | Operand `[3:0]` | Operation | Status |
 |---|---|---|---|---|---|
-| `OUT` | `0000` | `0` | Unused (`0`) | `OUT_Register ← ACC` | Preserved |
-| `HLT` | `0100` | `4` | Unused (`0`) | Stops `Master_CLK` | Preserved |
-| `ADD addr` | `0101` | `5` | RAM addr `0x0–0xF` | `ACC ← (ACC + RAM[addr]) mod 256` | Preserved |
-| `SUB addr` | `0111` | `7` | RAM addr `0x0–0xF` | `ACC ← (ACC - RAM[addr]) mod 256` | Preserved |
-| **`BCLR bit`** | **`1000`** | **`8`** | **Immediate bit `0–7` (`8–15` no-op)** | **`ACC ← ACC & ~(1 << bit)`** | **New** |
-| **`XNOR addr`** | **`1001`** | **`9`** | **RAM addr `0x0–0xF`** | **`ACC ← ~(ACC ^ RAM[addr])`** | **New** |
-| `LDA addr` | `1011` | `B` | RAM addr `0x0–0xF` | `ACC ← RAM[addr]` | Preserved |
+| `OUT` | `0000` (`0`, `addr = 0`, i.e. `00`) | `1110` (`E`) | Unused (`0`) | `OUT_Register ← ACC` | Dual-Opcode |
+| `HLT` | `0100` (`4`) | `1111` (`F`) | Unused (`0`) | Stops `Master_CLK` | Dual-Opcode |
+| `ADD addr` | `0101` (`5`) | `0001` (`1`) | RAM addr `0x0–0xF` | `ACC ← (ACC + RAM[addr]) mod 256` | Dual-Opcode |
+| `SUB addr` | `0111` (`7`) | `0010` (`2`) | RAM addr `0x0–0xF` | `ACC ← (ACC - RAM[addr]) mod 256` | Dual-Opcode |
+| **`BCLR bit`** | **`1000`** (`8`) | — | **Immediate bit `0–7` (`8–15` no-op)** | **`ACC ← ACC & ~(1 << bit)`** | **Preserved** |
+| **`XNOR addr`** | **`1001`** (`9`) | — | **RAM addr `0x0–0xF`** | **`ACC ← ~(ACC ^ RAM[addr])`** | **Preserved** |
+| `LDA addr` | `1011` (`B`) | `0000` (`0`, `addr ≠ 0`) | RAM addr `0x0–0xF` | `ACC ← RAM[addr]` | Dual-Opcode |
 
 ---
 

@@ -1,4 +1,4 @@
-# SAP-1 Test Cases (60 Cases)
+# SAP-1 Test Cases (76 Cases)
 
 **CPU:** [FINAL-ACTIVITY-CAO_8BIT_COMPLETED.circ](file:///home/gladwin/Documents/pagaaral/logism%202/ALU_Implementation/FINAL-ACTIVITY-CAO_8BIT_COMPLETED.circ)  
 **Initial Conditions (All Tests):** `Master_CLR` pulsed `1 → 0` (`PC=0000`, `MAR=0000`, `ACC=0000 0000`, `OUT_8bit=0000 0000`), RAM loaded with the test image, run until `HLT` (`40`).
@@ -64,4 +64,20 @@
 | **TC-57** | `ARITH_12_200_100_10_ovf.txt` | `34` (`22`) | `0010 0010` (`22`) | `Z=0, C=1` | Halts at `MAR=0100` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
 | **TC-58** | `ARITH_13_10_5_25_eq_246.txt` | `246` (`F6`) | `1111 0110` (`F6`) | `Z=0, C=0` | Halts at `MAR=0100` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
 | **TC-59** | `ARITH_14_180_70_10_eq_240.txt` | `240` (`F0`) | `1111 0000` (`F0`) | `Z=0, C=1` | Halts at `MAR=0100` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
-| **TC-60** | `UNSUP_01_OPCODE_F0.txt` | `0` (`00`) | `0000 0000` (`00`) | `Z=1, C=0` | Halts at `MAR=0010` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-60** | `UNSUP_01_OPCODE_D0.txt` | `0` (`00`) | `0000 0000` (`00`) | `Z=1, C=0` | Halts at `MAR=0010` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-61** | `ARITH_15_55h_27h_42h_eq_3Ah.txt` | `58` (`3A`) | `0011 1010` (`3A`) | `Z=0, C=1` | Halts at `MAR=0100` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-62** | `ARITH_16_STD_09_1A_2B_E0_F0_eq_3Ah.txt` | `58` (`3A`) | `0011 1010` (`3A`) | `Z=0, C=1` | Halts at `MAR=0100` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-63** | `ARITH_17_MIX_B9_1A_2B_00_F0_eq_3Ah.txt` | `58` (`3A`) | `0011 1010` (`3A`) | `Z=0, C=1` | Halts at `MAR=0100` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-64** | `DUAL_01_STD_LDA_9h_55.txt` | `85` (`55`) | `0101 0101` (`55`) | `Z=1, C=0` | Halts at `MAR=0010` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-65** | `DUAL_02_DISAMBIG_0F_00_F0_A5.txt` | `165` (`A5`) | `1010 0101` (`A5`) | `Z=1, C=0` | Halts at `MAR=0010` (`0F`=LDA, `00`=OUT) with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-66** | `DUAL_03_STD_ADD_28_32_eq_5A.txt` | `90` (`5A`) | `0101 1010` (`5A`) | `Z=0, C=0` | Halts at `MAR=0011` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-67** | `DUAL_04_STD_ADD_OVF_C8_64_eq_2C.txt` | `44` (`2C`) | `0010 1100` (`2C`) | `Z=0, C=1` | Halts at `MAR=0011` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-68** | `DUAL_05_STD_ADD_OVF_ZERO_FF_01_eq_00.txt` | `0` (`00`) | `0000 0000` (`00`) | `Z=1, C=1` | Halts at `MAR=0011` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-69** | `DUAL_06_STD_SUB_64_28_eq_3C.txt` | `60` (`3C`) | `0011 1100` (`3C`) | `Z=0, C=1` | Halts at `MAR=0011` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-70** | `DUAL_07_STD_SUB_ZERO_32_32_eq_00.txt` | `0` (`00`) | `0000 0000` (`00`) | `Z=1, C=1` | Halts at `MAR=0011` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-71** | `DUAL_08_STD_SUB_BORROW_0A_14_eq_F6.txt` | `246` (`F6`) | `1111 0110` (`F6`) | `Z=0, C=0` | Halts at `MAR=0011` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-72** | `DUAL_09_STD_OUT_RETENTION_82.txt` | `200` (`C8`) | `1000 0010` (`82`) | `Z=0, C=0` | Halts at `MAR=0101` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-73** | `DUAL_10_STD_HLT_F0_STOPS_BEFORE_NEXT.txt` | `40` (`28`) | `0010 1000` (`28`) | `Z=1, C=0` | Halts at `MAR=0010` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-74** | `DUAL_11_MIX_ALL_OPCODES_AD.txt` | `173` (`AD`) | `1010 1101` (`AD`) | `Z=0, C=1` | Halts at `MAR=0110` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-75** | `DUAL_12_MIX_REPO_LDA_STD_SUB_ADD_96.txt` | `150` (`96`) | `1001 0110` (`96`) | `Z=0, C=0` | Halts at `MAR=0100` with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
+| **TC-76** | `DUAL_13_UNSUP_30_WITH_STD_E0_F0.txt` | `119` (`77`) | `0111 0111` (`77`) | `Z=1, C=0` | Halts at `MAR=0011` (`30` no-op) with matching `ACC`, `OUT_8bit`, `D7–D0`, and Hex |
